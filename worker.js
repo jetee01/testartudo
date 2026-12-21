@@ -1,6 +1,19 @@
 const RAW_BASE =
   "https://raw.githubusercontent.com/jetee01/testartudo/main/pages";
 
+const ASSET_TYPES = {
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
 function textResponse(body, status) {
   return new Response(body, {
     status,
@@ -22,7 +35,9 @@ export default {
 
     const url = new URL(request.url);
     const isPage = url.pathname === "/" || url.pathname === "/index.html";
-    const isNextAsset = url.pathname.startsWith("/_next/static/");
+    const isNextAsset =
+      url.pathname.startsWith("/_next/static/") ||
+      url.pathname === "/icon.svg";
 
     if (!isPage && !isNextAsset) {
       return textResponse("Não encontrado", 404);
@@ -52,6 +67,11 @@ export default {
 
       if (isPage) {
         headers.set("Content-Type", "text/html; charset=utf-8");
+      } else {
+        const extension = url.pathname.match(/\.[a-z0-9]+$/i)?.[0].toLowerCase();
+        if (extension && ASSET_TYPES[extension]) {
+          headers.set("Content-Type", ASSET_TYPES[extension]);
+        }
       }
 
       return new Response(request.method === "HEAD" ? null : source.body, {

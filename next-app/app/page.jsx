@@ -821,11 +821,290 @@ select {
   }
 }`;
 
+const premiumStyles = String.raw`
+body {
+  background:
+    radial-gradient(ellipse at 50% -18%, #5727a355, transparent 48%),
+    radial-gradient(ellipse at 0% 50%, #2c145733, transparent 36%),
+    radial-gradient(ellipse at 100% 80%, #4a1f6540, transparent 40%),
+    #09090c;
+}
+
+.topbar {
+  border-bottom-color: #ffffff12;
+  background: #0b0a10e8;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 92px;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  top: 35px;
+  left: 50%;
+  width: min(660px, 85vw);
+  height: 330px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #8d47ff18;
+  content: "";
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.eyebrow {
+  padding: 8px 14px;
+  border-color: #a76bff55;
+  background: #9147ff20;
+  box-shadow: inset 0 0 18px #9147ff0c, 0 8px 24px #0003;
+}
+
+.hero h1 {
+  margin-top: 26px;
+  font-size: clamp(48px, 8vw, 82px);
+  text-wrap: balance;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #fff 5%, #cdaaff 48%, #9c62ff 92%);
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 560px;
+  margin-inline: auto;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.hero-cta {
+  min-height: 50px;
+  padding-inline: 23px;
+  box-shadow: 0 12px 35px #9147ff42, inset 0 1px #ffffff42;
+}
+
+#live {
+  scroll-margin-top: 95px;
+}
+
+.player-card,
+.player-card.is-minimized {
+  position: relative;
+  inset: auto;
+  width: min(900px, 100%);
+  min-width: 0;
+  margin: 0 auto 40px;
+  padding: 14px;
+  border: 1px solid #a76bff55;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, #21172fee, #111116f5 65%),
+    #111116;
+  box-shadow:
+    0 28px 80px #0009,
+    0 0 55px #9147ff1c,
+    inset 0 1px #ffffff18;
+}
+
+.player-card::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(130deg, #b27cff66, transparent 42%, #9147ff22);
+  content: "";
+  filter: blur(18px);
+}
+
+.player-topline {
+  padding: 4px 5px 12px;
+}
+
+.player-title {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.player-frame,
+.player-card.is-minimized .player-frame {
+  display: block;
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 40%, #261742, #101014 72%),
+    #101014;
+}
+
+.player-card.is-minimized .player-topline {
+  padding: 4px 5px 12px;
+}
+
+.player-card.is-minimized .player-title {
+  font-size: 13px;
+}
+
+.player-actions {
+  gap: 8px;
+}
+
+.player-action {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 9px;
+}
+
+.player-fallback {
+  font-size: 14px;
+}
+
+.player-fallback strong {
+  margin-bottom: 7px;
+  font-size: 18px;
+}
+
+.player-fallback a {
+  color: #d3b6ff;
+}
+
+.commands {
+  padding-top: 24px;
+}
+
+.commands-head {
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  margin: 0;
+}
+
+.section-heading h2 {
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.filter-panel {
+  border-color: #ffffff19;
+  background: linear-gradient(145deg, #191820e8, #111115f5);
+  box-shadow: 0 22px 65px #0005, inset 0 1px #ffffff0b;
+}
+
+.search input,
+.status-select {
+  border-color: #ffffff1b;
+  background: #0c0c10;
+}
+
+.category-chip[aria-pressed="true"] {
+  box-shadow: 0 7px 25px #9147ff26, inset 0 1px #ffffff18;
+}
+
+.command-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #ffffff16;
+  background: linear-gradient(145deg, #1a1921, #111115);
+  box-shadow: inset 0 1px #ffffff09;
+}
+
+.command-card::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  background: linear-gradient(#d0aaff, #8141eb);
+  content: "";
+  transition: transform 0.2s ease;
+}
+
+.command-card:hover::after {
+  transform: scaleY(1);
+}
+
+.command-name {
+  color: #d2b2ff;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  min-width: 76px;
+}
+
+.copy-feedback {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: #c9aaff;
+  font-size: 13px;
+}
+
+.tip {
+  border-color: #9147ff32;
+  background: linear-gradient(100deg, #9147ff16, #9147ff08);
+}
+
+@media (max-width: 800px) {
+  .player-card,
+  .player-card.is-minimized {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 66px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 64px);
+  }
+
+  .player-card,
+  .player-card.is-minimized {
+    margin-bottom: 32px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .player-frame,
+  .player-card.is-minimized .player-frame {
+    min-height: 190px;
+    border-radius: 11px;
+  }
+
+  .player-card.is-minimized .player-topline {
+    padding: 2px 3px 9px;
+  }
+
+  .player-card.is-minimized .player-title {
+    font-size: 12px;
+  }
+
+  .player-actions button {
+    display: none;
+  }
+
+  .commands-head {
+    gap: 14px;
+  }
+}
+`;
+
 export default function Home() {
   const [query, setQuery] = useState("");
   const [permission, setPermission] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("Todas");
   const [copiedCommand, setCopiedCommand] = useState("");
+  const [copyFeedback, setCopyFeedback] = useState("");
   const [playerMinimized, setPlayerMinimized] = useState(false);
   const [host, setHost] = useState("");
 
@@ -847,23 +1126,52 @@ export default function Home() {
   }, [permission, query, selectedCategory]);
 
   async function copyCommand(command) {
+    let copied = false;
+
     try {
       await navigator.clipboard.writeText(command);
-      setCopiedCommand(command);
-      window.setTimeout(() => setCopiedCommand(""), 1400);
+      copied = true;
     } catch {
-      setCopiedCommand("");
+      const textarea = document.createElement("textarea");
+      textarea.value = command;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.append(textarea);
+      textarea.select();
+
+      try {
+        copied =
+          typeof document.execCommand === "function" &&
+          document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        textarea.remove();
+      }
     }
+
+    setCopiedCommand(copied ? command : "");
+    setCopyFeedback(
+      copied
+        ? `${command} copiado para a área de transferência.`
+        : "Não foi possível copiar automaticamente. Tente novamente.",
+    );
+    window.setTimeout(() => {
+      setCopiedCommand("");
+      setCopyFeedback("");
+    }, 1800);
   }
 
   const twitchPlayerUrl =
     host && host !== "localhost" && host !== "127.0.0.1"
-      ? `https://player.twitch.tv/?channel=ivachuk&parent=${encodeURIComponent(host)}&autoplay=false&muted=true`
+      ? `https://player.twitch.tv/?channel=ivachuk&parent=${encodeURIComponent(host)}&autoplay=true&muted=true`
       : "";
 
   return (
     <>
       <style>{styles}</style>
+      <style>{premiumStyles}</style>
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a className="brand" href="#inicio" aria-label="Página inicial Ivachuk">
@@ -1087,6 +1395,9 @@ export default function Home() {
             <strong>Dica:</strong> clique em “Copiar” para copiar o comando e
             depois cole no chat da Twitch.
           </div>
+          <p className="copy-feedback" role="status" aria-live="polite">
+            {copyFeedback}
+          </p>
         </section>
       </main>
 
